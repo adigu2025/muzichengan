@@ -1,0 +1,38 @@
+---
+// 醫師團隊：每位醫師依序是姓名科別、預約、門診時段、簡介、看哪些病、做哪些檢查、學經歷、專科資格；不列獎項
+import Base from '../layouts/Base.astro';
+import { DOCTORS, CLINIC, url } from '../site';
+import { sessionsOf } from '../schedule';
+import { breadcrumbLd } from 'site-theme/lib';
+const home = new URL(url('/'), Astro.site).href;
+const jsonld = [
+  ...DOCTORS.map((d) => ({ '@type': 'Physician', '@id': `${home}doctors/#${d.id}`, name: d.name.replace(' ', ''), medicalSpecialty: d.dept, worksFor: { '@id': `${home}#clinic` } })),
+  breadcrumbLd([['首頁', home], ['醫師團隊']]),
+];
+---
+<Base title="醫師團隊" description={`${CLINIC.name}的醫師：${DOCTORS.map((d) => `${d.name}（${d.dept}）`).join('、')}。門診時段、看診項目與學經歷。`} jsonld={jsonld} wide>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ 醫師團隊</p>
+  <h1>醫師團隊</h1>
+  {DOCTORS.map((d) => (
+    <section class="doc" id={d.id}>
+      <h2>{d.name}</h2>
+      <p class="dept">{d.dept}{d.en && `｜${d.en}`}</p>
+      <p><a class="btn cta" href={CLINIC.booking}>線上預約</a></p>
+      <h3>門診時段</h3>
+      <p>{sessionsOf(d.code).join('、')}</p>
+      {d.intro && <p>{d.intro}</p>}
+      {d.conditions.length > 0 && <><h3>看哪些問題</h3><ul class="chips">{d.conditions.map((c) => <li>{c}</li>)}</ul></>}
+      {d.procedures.length > 0 && <><h3>做哪些檢查與治療</h3><ul>{d.procedures.map(([t, id]) => <li><a href={url(`/services/${id}/`)}>{t}</a></li>)}</ul></>}
+      {d.education.length > 0 && <><h3>學經歷</h3><ul>{d.education.map((x) => <li>{x}</li>)}</ul></>}
+      {d.boards.length > 0 && <><h3>專科資格與學會</h3><ul>{d.boards.map((x) => <li>{x}</li>)}</ul></>}
+      {!d.intro && <p>學經歷與看診項目整理中。</p>}
+    </section>
+  ))}
+</Base>
+<style>
+  .doc { padding: 24px 0 32px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  .doc h2 { margin-top: 0; }
+  .dept { font-size: 18px; color: var(--text); }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 16px; }
+</style>

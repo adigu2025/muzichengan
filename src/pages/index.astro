@@ -1,0 +1,55 @@
+---
+// 首頁：第一屏是診所名稱、一句定位、兩個按鈕；接著 8 個醫療服務、門診與交通摘要、醫師團隊
+import Base from '../layouts/Base.astro';
+import Title from 'site-theme/Title.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Schedule from '../components/Schedule.astro';
+import { SITE, CLINIC, DOCTORS, url } from '../site';
+import { sessionsOf } from '../schedule';
+---
+<Base wide>
+  <section class="hero">
+    <Title text={SITE.name} />
+    <p class="tagline">{SITE.tagline}</p>
+    <p class="cta"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/hours/')}>門診時間與交通</a></p>
+  </section>
+
+  <section>
+    <h2>醫療服務</h2>
+    <ServiceCards />
+  </section>
+
+  <section>
+    <h2>門診時間</h2>
+    <Schedule />
+    <p class="addr">{CLINIC.address}｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a>｜<a href={url('/hours/')}>交通與停車</a></p>
+  </section>
+
+  <section>
+    <h2>醫師團隊</h2>
+    <ul class="docs">
+      {DOCTORS.map((d) => (
+        <li>
+          <a href={url(`/doctors/#${d.id}`)}><strong>{d.name}</strong></a>
+          <span class="dept">{d.dept}</span>
+          <span class="when">{sessionsOf(d.code).length} 個門診時段，<a href={url(`/doctors/#${d.id}`)}>看門診時間與專長</a></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .hero { margin: 32px 0 8px; padding: 32px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .hero :global(h1) { margin: 0; }
+  .tagline { margin: 14px 0 24px; font-size: 19px; color: var(--text); }
+  .cta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  section { margin-bottom: 40px; }
+  .addr { font-size: 17px; }
+  .docs { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .docs li { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 4px; }
+  .docs strong { font-size: 20px; }
+  .dept { color: var(--text); }
+  .when { font-size: 16px; }
+  @media (min-width: 640px) { .docs { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .hero { margin-top: 40px; padding: 44px 40px; } }
+</style>

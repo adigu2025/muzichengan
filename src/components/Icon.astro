@@ -1,0 +1,15 @@
+---
+// 醫療服務卡片的線條圖示（自己畫的，不用外部圖庫）
+const { name } = Astro.props as { name: string };
+const P: Record<string, string> = {
+  clinic: 'M4 20V9l8-5 8 5v11H4zM12 10v6M9 13h6',
+  scope: 'M4 18c4 0 4-6 8-6s4 6 8 6M18 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0M3 6h7v4H3z',
+  tool: 'M5 19 15 9M14 5l5 5M13 6l2-2 5 5-2 2M5 19l-1 1',
+  capsule: 'M8.5 15.5 15.5 8.5a3.5 3.5 0 1 1 5 5l-7 7a3.5 3.5 0 0 1-5-5zM3.5 13.5l7-7a3.5 3.5 0 0 1 5 0',
+  wave: 'M3 12h3l2-6 4 12 3-9 2 3h4',
+  scale: 'M5 20h14l-2-12H7L5 20zM9 8a3 3 0 0 1 6 0M12 12v3',
+  drop: 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
+  check: 'M6 3h9l4 4v14H6zM9 13l2 2 4-4',
+};
+---
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={P[name] ?? P.clinic} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>

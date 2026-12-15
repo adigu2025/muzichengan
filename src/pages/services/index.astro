@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { CLINIC, url } from '../../site';
+import { breadcrumbLd } from 'site-theme/lib';
+const home = new URL(url('/'), Astro.site).href;
+---
+<Base title="醫療服務" description={`${CLINIC.name}的醫療服務：消化內科門診、胃鏡與大腸鏡、治療性內視鏡、膠囊內視鏡、腹部超音波、肥胖症治療、微創痔瘡治療與成人健檢。`} jsonld={[breadcrumbLd([['首頁', home], ['醫療服務']])]} wide>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ 醫療服務</p>
+  <h1>醫療服務</h1>
+  <ServiceCards />
+  <p class="next"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/hours/')}>門診時間與交通</a></p>
+</Base>
+<style>.next { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }</style>

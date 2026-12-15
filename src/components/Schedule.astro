@@ -1,0 +1,32 @@
+---
+// 門診時刻表：資料來自 book 預約頁（src/schedule.ts）
+import { SESSIONS, WEEK, TIMES, grid } from '../schedule';
+import { DOCTORS } from '../site';
+const short = (code: string) => DOCTORS.find((d) => d.code === code)?.name.replace(' 醫師', '') ?? '';
+---
+<div class="sched-wrap">
+  <table class="sched" aria-label="門診時刻表，每格是看診醫師">
+    
+    <thead><tr><th scope="col">時段</th>{WEEK.map((w) => <th scope="col">週{w}</th>)}</tr></thead>
+    <tbody>
+      {SESSIONS.map(([s, label]) => (
+        <tr>
+          <th scope="row">{label}<span>{TIMES[s].replace(' - ', ' 至 ')}</span></th>
+          {grid(s).map((c) => <td class:list={{ off: !c }}>{c ? short(c) : '休診'}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="sched-note">臨時停診與代診公告，以<a href="https://adigu2025.github.io/book/">線上預約頁</a>為準。</p>
+<style>
+  .sched-wrap { overflow-x: auto; }
+  .sched { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 16px; background: var(--surface); }
+  .sched th, .sched td { border: 1px solid var(--line); padding: 10px 6px; text-align: center; }
+  .sched thead th { background: var(--teal-50); color: var(--ink); }
+  .sched tbody th { text-align: left; padding-left: 12px; white-space: nowrap; color: var(--ink); }
+  .sched tbody th span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .sched td { color: var(--text); white-space: nowrap; }
+  .sched td.off { color: var(--muted); }
+  .sched-note { font-size: 16px; }
+</style>

@@ -1,0 +1,34 @@
+// 門診時刻表：建置時直接讀 book 預約頁的排班（DOC、SESSION_TIME），兩邊永遠同一份資料。
+// book 調班後，官網下次建置就跟著更新。讀不到或格式變了就讓建置失敗，不發布過期的門診表。
+const BOOK = 'https://adigu2025.github.io/book/';
+
+export type Session = 'AM' | 'PM' | 'EVE';
+export const SESSIONS: [Session, string][] = [['AM', '早診'], ['PM', '午診'], ['EVE', '晚診']];
+export const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
+
+const html = await fetch(BOOK).then((r) => {
+  if (!r.ok) throw new Error(`讀不到 book 預約頁（${r.status}）：${BOOK}`);
+  return r.text();
+});
+
+function pick(name: string): string {
+  const m = html.match(new RegExp(`const ${name} = (\\{[^}]*\\});`));
+  if (!m) throw new Error(`book 預約頁找不到 ${name}，排班格式可能改了`);
+  return m[1];
+}
+// 只解析「鍵: '字串'」，不執行 book 的程式碼
+const obj = (s: string) => Object.fromEntries([...s.matchAll(/(\w+):\s*'([^']*)'/g)].map((x) => [x[1], x[2]]));
+
+const doc = obj(pick('DOC')) as Record<Session, string>;
+export const TIMES = obj(pick('SESSION_TIME')) as Record<Session, string>;
+for (const [s] of SESSIONS) {
+  if (!/^[A-Z-]{7}$/.test(doc[s] ?? '')) throw new Error(`book 排班 ${s} 格式不對：${doc[s]}`);
+  if (!TIMES[s]) throw new Error(`book 門診時間 ${s} 缺少`);
+}
+
+// 週一到週日，每格是醫師代碼（A／B）或 null。book 的字串從週日開始
+export const grid = (s: Session) => [1, 2, 3, 4, 5, 6, 0].map((d) => (doc[s][d] === '-' ? null : doc[s][d]));
+
+// 某位醫師的門診時段，例如「週一早診」
+export const sessionsOf = (code: string) =>
+  WEEK.flatMap((w, i) => SESSIONS.filter(([s]) => grid(s)[i] === code).map(([, label]) => `週${w}${label}`));

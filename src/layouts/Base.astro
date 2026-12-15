@@ -1,0 +1,58 @@
+---
+// 診所官網外框：版型來自 site-theme，這裡只放本站的頁首、頁尾與診所、醫師結構化資料
+import Shell from 'site-theme/Shell.astro';
+import Header from 'site-theme/Header.astro';
+import Fab from 'site-theme/Fab.astro';
+import { SITE, CLINIC, DOCTORS, LINKS, NOINDEX, url } from '../site';
+import { TIMES } from '../schedule';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+  wide?: boolean;
+}
+const { description = SITE.description, jsonld = [], noindex = NOINDEX, ...rest } = Astro.props;
+const home = new URL(url('/'), Astro.site).href;
+
+const graph = [
+  {
+    '@type': 'MedicalClinic',
+    '@id': `${home}#clinic`,
+    name: CLINIC.name,
+    url: home,
+    telephone: '+886-7-3739496',
+    medicalSpecialty: ['Gastroenterologic', 'Emergency'],
+    address: { '@type': 'PostalAddress', addressRegion: CLINIC.addressParts.region, addressLocality: CLINIC.addressParts.locality, streetAddress: CLINIC.addressParts.street, addressCountry: 'TW' },
+    employee: DOCTORS.map((d) => ({ '@id': `${home}doctors/#${d.id}` })),
+  },
+  { '@type': 'WebSite', '@id': `${home}#website`, name: SITE.name, url: home, inLanguage: SITE.lang, publisher: { '@id': `${home}#clinic` } },
+  ...jsonld,
+];
+const nav: [string, string][] = [
+  ['/', '首頁'],
+  ['/services/', '醫療服務'],
+  ['/hours/', '門診與交通'],
+  ['/doctors/', '醫師團隊'],
+];
+---
+<Shell siteName={SITE.name} siteShort={SITE.short} lang={SITE.lang} description={description} graph={graph} noindex={noindex} rss={false} {...rest}>
+  <slot name="head" slot="head" />
+  <Header slot="header" brand={SITE.brand} sub={SITE.sub} nav={nav} actions={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話'], [CLINIC.map, '地圖'], [LINKS.line, '診所 LINE']]}>
+    <img slot="logo" class="logo" src={url('/logo-mark.png')} alt="" width="26" height="30" />
+  </Header>
+  <slot />
+  <Fab items={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話']]} />
+  <Fragment slot="footer">
+    <p><strong>{CLINIC.name}</strong>｜{CLINIC.address}（<a href={CLINIC.map}>地圖</a>）｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+    <p>早診 {TIMES.AM.replace(' - ', ' 至 ')}｜午診 {TIMES.PM.replace(' - ', ' 至 ')}｜晚診 {TIMES.EVE.replace(' - ', ' 至 ')}｜<a href={url('/hours/')}>完整門診表</a></p>
+    <p class="disclaimer">本網站內容僅供醫學衛教，不能取代面對面的診斷與治療。如有不適請就醫。</p>
+    <p class="disclaimer">本網站內容未經本診所書面同意，禁止網路業者轉錄。</p>
+  </Fragment>
+</Shell>
+<style is:global>
+  .brand .logo { width: 26px; height: 30px; margin-right: 10px; vertical-align: -6px; }
+</style>

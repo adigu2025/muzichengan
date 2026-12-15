@@ -1,0 +1,41 @@
+---
+// 醫療服務頁：段落固定為「這是什麼、適合誰、風險、檢查前準備、檢查當天、檢查後與報告、常見問題」
+// 內文由林彥廷醫師撰寫審定後才放上；還沒寫好的頁面只列出本頁會說明哪些事
+import Base from '../../layouts/Base.astro';
+import { SERVICES, SERVICE_SECTIONS, DOCTORS, CLINIC, url } from '../../site';
+import { breadcrumbLd } from 'site-theme/lib';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const home = new URL(url('/'), Astro.site).href;
+const here = new URL(url(`/services/${s.id}/`), Astro.site).href;
+const docs = DOCTORS.filter((d) => s.doctor === 'both' || d.id === s.doctor);
+const jsonld = [
+  { '@type': 'MedicalWebPage', name: s.name, url: here, about: { '@type': 'MedicalProcedure', name: s.name }, author: { '@id': `${home}doctors/#lin` }, publisher: { '@id': `${home}#clinic` }, inLanguage: 'zh-Hant-TW' },
+  breadcrumbLd([['首頁', home], ['醫療服務', `${home}services/`], [s.name]]),
+];
+---
+<Base title={s.name} description={`${CLINIC.name}的${s.name}：${s.summary}`} jsonld={jsonld}>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ <a href={url('/services/')}>醫療服務</a></p>
+  <h1>{s.name}</h1>
+  <p class="lead">{s.summary}</p>
+  <p class="by">負責醫師：{docs.map((d, i) => <>{i > 0 && '、'}<a href={url(`/doctors/#${d.id}`)}>{d.name}</a></>)}</p>
+  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={CLINIC.telLink}>電話 {CLINIC.tel}</a></p>
+
+  <div class="note-box"><p>本頁說明由林彥廷醫師撰寫中，完成後會依下列順序說明。檢查前想先問清楚，歡迎來電或在門診詢問。</p></div>
+  <h2 data-nonum>本頁會說明</h2>
+  <ol class="toc-list">{SERVICE_SECTIONS.map((t) => <li>{t}</li>)}</ol>
+
+  <h2 data-nonum>預約與詢問</h2>
+  <p>{CLINIC.name}｜{CLINIC.address}（<a href={CLINIC.map}>地圖</a>）｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a></p>
+  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a href={url('/hours/')}>門診時間與交通</a> <a href={url('/services/')}>其他醫療服務</a></p>
+</Base>
+<style>
+  .lead { font-size: 19px; }
+  .by { font-size: 17px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .toc-list { padding-left: 1.5em; }
+  .toc-list li { margin: 6px 0; }
+</style>

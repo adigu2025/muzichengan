@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Schedule from '../components/Schedule.astro';
+import { CLINIC, LINKS, url } from '../site';
+import { breadcrumbLd } from 'site-theme/lib';
+const home = new URL(url('/'), Astro.site).href;
+---
+<Base title="門診時間與交通" description={`${CLINIC.name}門診時刻表、地址、電話與交通方式。${CLINIC.address}，電話 ${CLINIC.tel}。`} jsonld={[breadcrumbLd([['首頁', home], ['門診時間與交通']])]} wide>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ 門診時間與交通</p>
+  <h1>門診時間與交通</h1>
+  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={CLINIC.telLink}>打電話 {CLINIC.tel}</a></p>
+
+  <h2>門診時刻表</h2>
+  <Schedule />
+
+  <h2>地址與電話</h2>
+  <dl class="info">
+    <dt>地址</dt><dd>{CLINIC.address}</dd>
+    <dt>電話</dt><dd><a href={CLINIC.telLink}>{CLINIC.tel}</a></dd>
+    <dt>LINE</dt><dd><a href={LINKS.line}>診所官方 LINE</a></dd>
+  </dl>
+  <p><a class="btn-line" href={CLINIC.map}>用 Google 地圖導航</a></p>
+
+  <h2>停車與大眾運輸</h2>
+  <p>停車與公車資訊整理中，來診前可先來電詢問。</p>
+</Base>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .info { display: grid; grid-template-columns: 4em 1fr; gap: 8px 16px; font-size: 18px; }
+  .info dt { font-weight: 700; color: var(--ink); }
+  .info dd { margin: 0; }
+</style>
