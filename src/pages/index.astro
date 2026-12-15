@@ -22,7 +22,7 @@ import { sessionsOf } from '../schedule';
   <section>
     <h2>門診時間</h2>
     <Schedule />
-    <p class="addr">{CLINIC.address}｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a>｜<a href={url('/hours/')}>交通與停車</a></p>
+    <p class="addr">{CLINIC.address}｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a>｜<a href={url('/hours/')}>停車地圖</a></p>
   </section>
 
   <section>
@@ -31,7 +31,7 @@ import { sessionsOf } from '../schedule';
       {DOCTORS.map((d) => (
         <li>
           <a href={url(`/doctors/#${d.id}`)}><strong>{d.name}</strong></a>
-          <span class="dept">{d.dept}</span>
+          <span class="dept">{d.title}</span>
           <span class="when">{sessionsOf(d.code).length} 個門診時段，<a href={url(`/doctors/#${d.id}`)}>看門診時間與專長</a></span>
         </li>
       ))}

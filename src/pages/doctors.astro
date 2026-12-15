@@ -16,17 +16,17 @@ const jsonld = [
   {DOCTORS.map((d) => (
     <section class="doc" id={d.id}>
       <h2>{d.name}</h2>
-      <p class="dept">{d.dept}{d.en && `｜${d.en}`}</p>
+      <p class="dept">{d.title}{d.en && `｜${d.en}`}</p>
       <p><a class="btn cta" href={CLINIC.booking}>線上預約</a></p>
       <h3>門診時段</h3>
       <p>{sessionsOf(d.code).join('、')}</p>
+      <p>{d.note}</p>
       {d.intro && <p>{d.intro}</p>}
-      {d.conditions.length > 0 && <><h3>看哪些問題</h3><ul class="chips">{d.conditions.map((c) => <li>{c}</li>)}</ul></>}
+      {d.conditions.length > 0 && <><h3>主治項目</h3><ul class="chips">{d.conditions.map((c) => <li>{c}</li>)}</ul></>}
       {d.procedures.length > 0 && <><h3>做哪些檢查與治療</h3><ul>{d.procedures.map(([t, id]) => <li><a href={url(`/services/${id}/`)}>{t}</a></li>)}</ul></>}
       {d.education.length > 0 && <><h3>學經歷</h3><ul>{d.education.map((x) => <li>{x}</li>)}</ul></>}
       {d.boards.length > 0 && <><h3>專科資格與學會</h3><ul>{d.boards.map((x) => <li>{x}</li>)}</ul></>}
-      {!d.intro && <p>學經歷與看診項目整理中。</p>}
-    </section>
+          </section>
   ))}
 </Base>
 <style>

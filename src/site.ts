@@ -35,7 +35,7 @@ export const SERVICES = [
   { id: 'therapeutic-endoscopy', name: '治療性內視鏡', icon: 'tool', doctor: 'lin', summary: '內視鏡止血、異物移除與複雜瘜肉切除。' },
   { id: 'capsule', name: '膠囊內視鏡', icon: 'capsule', doctor: 'lin', summary: '吞下膠囊相機拍攝小腸，找胃鏡與大腸鏡看不到的地方。' },
   { id: 'ultrasound', name: '腹部超音波', icon: 'wave', doctor: 'lin', summary: '檢查肝臟、膽囊、胰臟、脾臟與腎臟。' },
-  { id: 'obesity', name: '肥胖症治療', icon: 'scale', doctor: 'lin', summary: '藥物、飲食與定期追蹤，把肥胖當成慢性病來治療。' },
+  { id: 'obesity', name: '肥胖症治療', icon: 'scale', doctor: 'both', summary: '藥物、飲食與定期追蹤，把肥胖當成慢性病來治療。' },
   { id: 'hemorrhoids', name: '微創痔瘡治療', icon: 'drop', doctor: 'lin', summary: '依痔瘡的分級與症狀，評估適合的治療方式。' },
   { id: 'checkup', name: '成人健檢', icon: 'check', doctor: 'lin', summary: '國健署成人預防保健與自費健康檢查。' },
 ] as const;
@@ -53,19 +53,20 @@ export const DOCTORS = [
     name: '林彥廷 醫師',
     en: 'Yan-Ting Lin, MD',
     dept: '消化內科（肝膽胃腸科）',
+    title: '肝膽胃腸專科醫師',
     intro: '我是消化內科醫師林彥廷，負責診所的腸胃與肝膽門診、腹部超音波，以及胃鏡與大腸鏡檢查和治療。',
-    conditions: ['胃食道逆流', '胃痛與消化不良', '幽門桿菌', '大腸瘜肉', '脂肪肝', 'B 型與 C 型肝炎', '膽結石', '肥胖症', '痔瘡'],
+    note: '胃鏡、大腸鏡等內視鏡檢查需要預約安排。',
+    conditions: ['胃食道逆流', '肝膽胃腸疾病', '急慢性肝炎', '三高慢性病', '肥胖照護'],
     procedures: [
       ['胃鏡與大腸鏡', 'endoscopy'],
-      ['內視鏡止血、異物移除、瘜肉切除', 'therapeutic-endoscopy'],
+      ['治療性內視鏡：止血、瘜肉切除、異物移除', 'therapeutic-endoscopy'],
       ['膠囊內視鏡', 'capsule'],
       ['腹部超音波', 'ultrasound'],
       ['微創痔瘡治療', 'hemorrhoids'],
     ],
     education: [
-      '現任 木子澄安診所 消化內科醫師',
-      '前 林口長庚醫院 肝膽胃腸科主治醫師',
-      '長庚大學 中醫學士及醫學士',
+      '長庚大學醫學院 西醫中醫雙學士',
+      '林口長庚醫院 肝膽胃腸科主治醫師',
     ],
     boards: [
       '台灣內科醫學會 專科醫師',
@@ -81,10 +82,20 @@ export const DOCTORS = [
     name: '李品翰 醫師',
     en: '',
     dept: '急診外傷科',
+    title: '急診醫學專科醫師',
     intro: '',
-    conditions: [] as string[], // 學經歷與看診項目等 YT 提供，不自行填寫
+    note: '週四早診，以及週二、週四午診，是李醫師的門診手術與約診時段，請先來電預約。',
+    conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
     procedures: [] as [string, string][],
-    education: [] as string[],
-    boards: [] as string[],
+    education: [
+      '長庚大學醫學院 西醫中醫雙學士',
+      '義大醫院 急重症醫學部總醫師',
+    ],
+    boards: [
+      '台灣急診醫學會 急診專科醫師',
+      '台灣燒傷暨傷口照護學會 會員',
+      '台灣疼痛醫學會 會員',
+      '台灣肥胖醫學會 會員',
+    ],
   },
 ] as const;
