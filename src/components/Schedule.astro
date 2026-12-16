@@ -1,5 +1,5 @@
 ---
-// 門診時刻表：資料來自 book 預約頁（src/schedule.ts），畫法跟 book 一樣用醫師代表色圓點
+// 門診時刻表：資料來自 book 預約頁（src/schedule.ts），畫法跟 book 一樣用醫師代表色圓點（林醫師綠色系、李醫師藍色系，加深到白字對比 4.5 以上）
 import { SESSIONS, WEEK, TIMES, grid } from '../schedule';
 import { CLINIC, DOCTORS } from '../site';
 const doc = (code: string) => DOCTORS.find((d) => d.code === code);
@@ -42,8 +42,8 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
     display: inline-flex; align-items: center; justify-content: center;
     width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 700;
   }
-  .dot-b { background: #3E6A7C; }
-  .dot-a { background: #5C6B33; }
+  .dot-b { background: #5C6B33; }
+  .dot-a { background: #3E6A7C; }
   .legend { list-style: none; padding: 0; margin: 10px 4px 0; display: grid; gap: 4px; font-size: 15px; color: var(--text); }
   .dot-sm { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
   .sched-note { font-size: 16px; }
