@@ -1,5 +1,5 @@
 ---
-// 醫師團隊：每位醫師依序是姓名科別、預約、門診時段、簡介、看哪些病、做哪些檢查、學經歷、專科資格；不列獎項
+// 醫師團隊：每位醫師依序是姓名科別、門診時段、簡介、看哪些病、做哪些檢查、學經歷、專科資格；不列獎項
 import Base from '../layouts/Base.astro';
 import { DOCTORS, CLINIC, url } from '../site';
 import { sessionsOf } from '../schedule';
@@ -17,7 +17,6 @@ const jsonld = [
     <section class="doc" id={d.id}>
       <h2>{d.name}</h2>
       <p class="dept">{d.title}{d.en && `｜${d.en}`}</p>
-      <p><a class="btn cta" href={CLINIC.booking}>線上預約</a></p>
       <h3>門診時段</h3>
       <p>{sessionsOf(d.code).join('、')}</p>
       <p>{d.note}</p>

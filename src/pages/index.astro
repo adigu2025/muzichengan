@@ -1,5 +1,6 @@
 ---
-// 首頁：第一屏是診所名稱、一句定位、兩個按鈕；接著 8 個醫療服務、門診與交通摘要、醫師團隊
+// 首頁：第一屏是科別、診所名稱、一句定位（同個人網站：預約在頁首已有，這裡不重複放按鈕）；
+// 接著 8 個醫療服務、門診時間、醫師團隊。地址電話在頁尾，不在內文重複
 import Base from '../layouts/Base.astro';
 import Title from 'site-theme/Title.astro';
 import ServiceCards from '../components/ServiceCards.astro';
@@ -9,9 +10,9 @@ import { sessionsOf } from '../schedule';
 ---
 <Base wide>
   <section class="hero">
+    <p class="eyebrow">{SITE.sub}｜{CLINIC.addressParts.region}{CLINIC.addressParts.locality}</p>
     <Title text={SITE.name} />
     <p class="tagline">{SITE.tagline}</p>
-    <p class="cta"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/hours/')}>門診時間與交通</a></p>
   </section>
 
   <section>
@@ -22,7 +23,7 @@ import { sessionsOf } from '../schedule';
   <section>
     <h2>門診時間</h2>
     <Schedule />
-    <p class="addr">{CLINIC.address}｜電話 <a href={CLINIC.telLink}>{CLINIC.tel}</a>｜<a href={url('/hours/')}>停車地圖</a></p>
+    <p class="more"><a href={url('/hours/')}>地址、停車地圖與交通方式</a></p>
   </section>
 
   <section>
@@ -30,26 +31,33 @@ import { sessionsOf } from '../schedule';
     <ul class="docs">
       {DOCTORS.map((d) => (
         <li>
-          <a href={url(`/doctors/#${d.id}`)}><strong>{d.name}</strong></a>
-          <span class="dept">{d.title}</span>
-          <span class="when">{sessionsOf(d.code).length} 個門診時段，<a href={url(`/doctors/#${d.id}`)}>看門診時間與專長</a></span>
+          <a href={url(`/doctors/#${d.id}`)}>
+            <strong>{d.name}</strong>
+            <span class="dept">{d.title}</span>
+            <span class="when">每週 {sessionsOf(d.code).length} 個門診時段｜門診時間與專長</span>
+          </a>
         </li>
       ))}
     </ul>
   </section>
 </Base>
 <style>
-  .hero { margin: 32px 0 8px; padding: 32px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-  .hero :global(h1) { margin: 0; }
-  .tagline { margin: 14px 0 24px; font-size: 19px; color: var(--text); }
-  .cta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  /* 主標題區同個人網站：不做浮起卡片，紙面上的標題加細線分隔 */
+  .hero { margin: 48px 0 8px; padding: 0 0 44px; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0 0 12px; font-size: 17px; font-weight: 500; letter-spacing: .04em; color: var(--primary); }
+  .hero :global(h1) { margin: 0; font-size: 48px; line-height: 1.25; letter-spacing: .06em; }
+  .tagline { margin: 16px 0 0; font-size: 20px; line-height: 1.8; color: var(--text); max-width: 36em; }
   section { margin-bottom: 40px; }
-  .addr { font-size: 17px; }
+  .more { margin: 16px 0 0; font-size: 17px; }
   .docs { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-  .docs li { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 4px; }
+  .docs a { display: grid; gap: 4px; height: 100%; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--text); }
+  .docs a:hover { border-color: var(--link); box-shadow: var(--shadow); }
   .docs strong { font-size: 20px; }
-  .dept { color: var(--text); }
-  .when { font-size: 16px; }
+  .when { font-size: 16px; color: var(--link); }
   @media (min-width: 640px) { .docs { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .hero { margin-top: 40px; padding: 44px 40px; } }
+  @media (max-width: 520px) {
+    .hero { margin-top: 32px; padding-bottom: 32px; }
+    .hero :global(h1) { font-size: 36px; }
+    .tagline { font-size: 18px; }
+  }
 </style>

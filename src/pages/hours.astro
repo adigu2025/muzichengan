@@ -8,8 +8,6 @@ const home = new URL(url('/'), Astro.site).href;
 <Base title="門診時間與交通" description={`${CLINIC.name}門診時刻表、地址、電話與交通方式。${CLINIC.address}，電話 ${CLINIC.tel}。`} jsonld={[breadcrumbLd([['首頁', home], ['門診時間與交通']])]} wide>
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 門診時間與交通</p>
   <h1>門診時間與交通</h1>
-  <p class="row"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={CLINIC.telLink}>打電話 {CLINIC.tel}</a></p>
-
   <h2>門診時刻表</h2>
   <Schedule />
 
@@ -28,7 +26,6 @@ const home = new URL(url('/'), Astro.site).href;
   <p>診所在仁孝路上，介於赤仁路與赤勇路之間，赤仁路口有便利商店。開車來診可停在赤仁路上的兩處停車場，或仁孝路另一側的停車場（地圖上 P 的位置）。</p>
 </Base>
 <style>
-  .row { display: flex; flex-wrap: wrap; gap: 12px; }
   .info { display: grid; grid-template-columns: 4em 1fr; gap: 8px 16px; font-size: 18px; }
   .info dt { font-weight: 700; color: var(--ink); }
   .info dd { margin: 0; }

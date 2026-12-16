@@ -9,6 +9,4 @@ const home = new URL(url('/'), Astro.site).href;
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 醫療服務</p>
   <h1>醫療服務</h1>
   <ServiceCards />
-  <p class="next"><a class="btn cta" href={CLINIC.booking}>線上預約</a> <a class="btn-line" href={url('/hours/')}>門診時間與交通</a></p>
 </Base>
-<style>.next { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }</style>

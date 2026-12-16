@@ -3,6 +3,7 @@
 import Shell from 'site-theme/Shell.astro';
 import Header from 'site-theme/Header.astro';
 import Fab from 'site-theme/Fab.astro';
+import '../styles/clinic.css';  // 借用個人網站的閱讀版排版，蓋在 site-theme 之後
 import { SITE, CLINIC, DOCTORS, LINKS, NOINDEX, url } from '../site';
 import { TIMES } from '../schedule';
 
@@ -40,8 +41,13 @@ const nav: [string, string][] = [
 ];
 ---
 <Shell siteName={SITE.name} siteShort={SITE.short} lang={SITE.lang} description={description} graph={graph} noindex={noindex} rss={false} {...rest}>
+  <!-- 字型：內文思源黑體、h1 思源明體（同個人網站） -->
+  <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+  <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" />
   <slot name="head" slot="head" />
-  <Header slot="header" brand={SITE.brand} sub={SITE.sub} nav={nav} actions={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話'], [CLINIC.map, '地圖'], [LINKS.line, '診所 LINE']]}>
+  <!-- 預約、電話、LINE 只放頁首（手機另有右下角固定按鈕），各頁內文不再重複放；地圖在門診與交通頁 -->
+  <Header slot="header" brand={SITE.brand} sub={SITE.sub} nav={nav} actions={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話'], [LINKS.line, '診所 LINE']]}>
     <img slot="logo" class="logo" src={url('/logo-mark.png')} alt="" width="26" height="30" />
   </Header>
   <slot />
