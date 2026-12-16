@@ -8,5 +8,8 @@ const home = new URL(url('/'), Astro.site).href;
 <Base title="醫療服務" description={`${CLINIC.name}的醫療服務：消化內科門診、胃鏡與大腸鏡、治療性內視鏡、膠囊內視鏡、腹部超音波、肥胖症治療、微創痔瘡治療與成人健檢。`} jsonld={[breadcrumbLd([['首頁', home], ['醫療服務']])]} wide>
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 醫療服務</p>
   <h1>醫療服務</h1>
-  <ServiceCards />
+  <h2>看診項目</h2>
+  <ServiceCards featured={true} />
+  <h2>其他檢查與治療</h2>
+  <ServiceCards featured={false} />
 </Base>

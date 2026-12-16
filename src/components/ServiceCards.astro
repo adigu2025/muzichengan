@@ -1,10 +1,13 @@
 ---
-// 8 個醫療服務卡片：首頁與醫療服務總覽共用
+// 醫療服務卡片：首頁與醫療服務總覽共用。featured 給 true 只列六項看診項目、false 只列其他，不給就全列
+// 六項的寬螢幕排成 3 欄兩列，四項的排成 4 欄一列，不會出現最後一列只剩兩張
 import Icon from './Icon.astro';
 import { SERVICES, url } from '../site';
+const { featured } = Astro.props as { featured?: boolean };
+const list = SERVICES.filter((s) => featured === undefined || s.featured === featured);
 ---
-<ul class="svc">
-  {SERVICES.map((s) => (
+<ul class={`svc n${list.length}`}>
+  {list.map((s) => (
     <li>
       <a href={url(`/services/${s.id}/`)}>
         <Icon name={s.icon} />
@@ -22,5 +25,5 @@ import { SERVICES, url } from '../site';
   .svc strong { font-size: 19px; color: var(--ink); }
   .svc span { font-size: 16px; line-height: 1.7; }
   @media (min-width: 640px) { .svc { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .svc { grid-template-columns: repeat(4, 1fr); } .svc a { grid-template-columns: 1fr; } .svc :global(.ico) { grid-row: auto; } }
+  @media (min-width: 1024px) { .svc { grid-template-columns: repeat(4, 1fr); } .svc.n6 { grid-template-columns: repeat(3, 1fr); } .svc a { grid-template-columns: 1fr; } .svc :global(.ico) { grid-row: auto; } }
 </style>

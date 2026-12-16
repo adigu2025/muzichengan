@@ -13,7 +13,7 @@ const home = new URL(url('/'), Astro.site).href;
 const here = new URL(url(`/services/${s.id}/`), Astro.site).href;
 const docs = DOCTORS.filter((d) => s.doctor === 'both' || d.id === s.doctor);
 const jsonld = [
-  { '@type': 'MedicalWebPage', name: s.name, url: here, about: { '@type': 'MedicalProcedure', name: s.name }, author: { '@id': `${home}doctors/#lin` }, publisher: { '@id': `${home}#clinic` }, inLanguage: 'zh-Hant-TW' },
+  { '@type': 'MedicalWebPage', name: s.name, url: here, about: { '@type': 'MedicalProcedure', name: s.name }, author: { '@id': `${home}doctors/#${docs[0].id}` }, publisher: { '@id': `${home}#clinic` }, inLanguage: 'zh-Hant-TW' },
   breadcrumbLd([['首頁', home], ['醫療服務', `${home}services/`], [s.name]]),
 ];
 ---
@@ -23,7 +23,7 @@ const jsonld = [
   <p class="lead">{s.summary}</p>
   <p class="by">負責醫師：{docs.map((d, i) => <>{i > 0 && '、'}<a href={url(`/doctors/#${d.id}`)}>{d.name}</a></>)}</p>
 
-  <div class="note-box"><p>本頁說明由林彥廷醫師撰寫中，完成後會依下列順序說明。檢查前想先問清楚，歡迎來電或在門診詢問。</p></div>
+  <div class="note-box"><p>本頁說明由{docs.map((d) => d.name).join('、')}撰寫中，完成後會依下列順序說明。檢查前想先問清楚，歡迎來電或在門診詢問。</p></div>
   <h2 data-nonum>本頁會說明</h2>
   <ol class="toc-list">{SERVICE_SECTIONS.map((t) => <li>{t}</li>)}</ol>
 

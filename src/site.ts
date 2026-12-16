@@ -8,8 +8,10 @@ export const SITE = {
   short: '木子澄安診所',
   brand: '木子澄安診所',
   sub: '消化內科・急診外傷科',
-  tagline: '高雄仁武的消化內科專科診所，胃鏡、大腸鏡、腹部超音波與腸胃門診。',
-  description: '木子澄安診所位於高雄市仁武區，提供消化內科門診、胃鏡與大腸鏡、治療性內視鏡、膠囊內視鏡、腹部超音波、肥胖症治療、微創痔瘡治療與成人健檢。',
+  // 首頁標題上方的一句亮點（YT 2026-12-16 定：腸胃鏡、超音波、肝膽腸胃與三高門診）
+  highlight: '腸胃鏡・超音波・肝膽腸胃與三高門診',
+  tagline: '位於高雄仁武，由肝膽胃腸專科與急診醫學專科醫師看診。',
+  description: '木子澄安診所位於高雄市仁武區，提供清醒與鎮靜（舒眠）胃鏡、大腸鏡，腹部與甲狀腺超音波，肝膽腸胃門診、三高追蹤、減重評估、傷口照護與門診手術。',
   lang: 'zh-Hant-TW',
 };
 
@@ -29,17 +31,20 @@ export const LINKS = {
   line: 'https://lin.ee/tozJQav',
 };
 
-// 8 個醫療服務。summary 是首頁卡片的一行說明；頁面不寫價格與比較性字眼（醫療法第 85、86 條）
-// doctor：負責的醫師 id（對照 DOCTORS）
+// 醫療服務。featured 是首頁「看診項目」的六項，順序照 YT 2026-12-16 列的診所特色；其餘列在「其他檢查與治療」
+// summary 是卡片的一行說明；頁面不寫價格與比較性字眼（醫療法第 85、86 條）
+// doctor：負責的醫師 id（對照 DOCTORS），both 是兩位都看
 export const SERVICES = [
-  { id: 'gi-clinic', name: '消化內科門診', icon: 'clinic', doctor: 'lin', summary: '胃痛、火燒心、脹氣、排便改變，以及肝功能異常與肝炎追蹤。' },
-  { id: 'endoscopy', name: '胃鏡與大腸鏡', icon: 'scope', doctor: 'lin', summary: '檢查食道、胃、十二指腸與大腸，可選擇鎮靜麻醉。' },
-  { id: 'therapeutic-endoscopy', name: '治療性內視鏡', icon: 'tool', doctor: 'lin', summary: '內視鏡止血、異物移除與複雜瘜肉切除。' },
-  { id: 'capsule', name: '膠囊內視鏡', icon: 'capsule', doctor: 'lin', summary: '吞下膠囊相機拍攝小腸，找胃鏡與大腸鏡看不到的地方。' },
-  { id: 'ultrasound', name: '腹部超音波', icon: 'wave', doctor: 'lin', summary: '檢查肝臟、膽囊、胰臟、脾臟與腎臟。' },
-  { id: 'obesity', name: '肥胖症治療', icon: 'scale', doctor: 'both', summary: '藥物、飲食與定期追蹤，把肥胖當成慢性病來治療。' },
-  { id: 'hemorrhoids', name: '微創痔瘡治療', icon: 'drop', doctor: 'lin', summary: '依痔瘡的分級與症狀，評估適合的治療方式。' },
-  { id: 'checkup', name: '成人健檢', icon: 'check', doctor: 'lin', summary: '國健署成人預防保健與自費健康檢查。' },
+  { id: 'endoscopy', name: '胃鏡與大腸鏡', icon: 'scope', doctor: 'lin', featured: true, summary: '可選清醒或鎮靜（舒眠）檢查，看食道、胃、十二指腸與大腸。' },
+  { id: 'ultrasound', name: '腹部與甲狀腺超音波', icon: 'wave', doctor: 'lin', featured: true, summary: '檢查肝臟、膽囊、胰臟、脾臟、腎臟與甲狀腺。' },
+  { id: 'gi-clinic', name: '肝膽腸胃門診', icon: 'clinic', doctor: 'lin', featured: true, summary: '胃痛、火燒心、脹氣、排便改變，以及肝功能異常與肝炎追蹤。' },
+  { id: 'chronic', name: '三高門診追蹤', icon: 'heart', doctor: 'both', featured: true, summary: '高血壓、高血糖、高血脂的定期檢查與用藥調整。' },
+  { id: 'obesity', name: '減重評估與治療', icon: 'scale', doctor: 'both', featured: true, summary: '減重前先做身體組成分析、腹部超音波與抽血，再安排飲食、藥物與追蹤。' },
+  { id: 'wound', name: '傷口照護與門診手術', icon: 'bandage', doctor: 'lee', featured: true, summary: '急慢性傷口換藥與照護，以及縫合等門診小手術。' },
+  { id: 'therapeutic-endoscopy', name: '治療性內視鏡', icon: 'tool', doctor: 'lin', featured: false, summary: '內視鏡止血、異物移除與複雜瘜肉切除。' },
+  { id: 'capsule', name: '膠囊內視鏡', icon: 'capsule', doctor: 'lin', featured: false, summary: '吞下膠囊相機拍攝小腸，找胃鏡與大腸鏡看不到的地方。' },
+  { id: 'hemorrhoids', name: '微創痔瘡治療', icon: 'drop', doctor: 'lin', featured: false, summary: '依痔瘡的分級與症狀，評估適合的治療方式。' },
+  { id: 'checkup', name: '成人健檢', icon: 'check', doctor: 'lin', featured: false, summary: '國健署成人預防保健與自費健康檢查。' },
 ] as const;
 
 export type ServiceId = (typeof SERVICES)[number]['id'];
@@ -63,7 +68,7 @@ export const DOCTORS = [
       ['胃鏡與大腸鏡', 'endoscopy'],
       ['治療性內視鏡：止血、瘜肉切除、異物移除', 'therapeutic-endoscopy'],
       ['膠囊內視鏡', 'capsule'],
-      ['腹部超音波', 'ultrasound'],
+      ['腹部與甲狀腺超音波', 'ultrasound'],
       ['微創痔瘡治療', 'hemorrhoids'],
     ],
     education: [
@@ -88,7 +93,11 @@ export const DOCTORS = [
     intro: '',
     note: '週四早診，以及週二、週四午診，是李醫師的門診手術與約診時段，請先來電預約。',
     conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
-    procedures: [] as [string, string][],
+    procedures: [
+      ['傷口照護與門診手術', 'wound'],
+      ['三高門診追蹤', 'chronic'],
+      ['減重評估與治療', 'obesity'],
+    ],
     education: [
       '長庚大學醫學院 西醫中醫雙學士',
       '義大醫院 急重症醫學部總醫師',
