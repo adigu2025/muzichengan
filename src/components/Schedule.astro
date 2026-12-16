@@ -1,32 +1,56 @@
 ---
-// 門診時刻表：資料來自 book 預約頁（src/schedule.ts）
+// 門診時刻表：資料來自 book 預約頁（src/schedule.ts），畫法跟 book 一樣用醫師代表色圓點
 import { SESSIONS, WEEK, TIMES, grid } from '../schedule';
-import { DOCTORS } from '../site';
-const short = (code: string) => DOCTORS.find((d) => d.code === code)?.name.replace(' 醫師', '') ?? '';
+import { CLINIC, DOCTORS } from '../site';
+const doc = (code: string) => DOCTORS.find((d) => d.code === code);
+const codes = [...new Set(SESSIONS.flatMap(([s]) => grid(s)).filter(Boolean))] as string[];
+const legend = DOCTORS.filter((d) => codes.includes(d.code));
 ---
 <div class="sched-wrap">
   <table class="sched" aria-label="門診時刻表，每格是看診醫師">
-    
-    <thead><tr><th scope="col">時段</th>{WEEK.map((w) => <th scope="col">週{w}</th>)}</tr></thead>
+    <thead><tr><th scope="col"><span class="sr">時段</span></th>{WEEK.map((w) => <th scope="col">{w}</th>)}</tr></thead>
     <tbody>
-      {SESSIONS.map(([s, label]) => (
-        <tr>
-          <th scope="row">{label}<span>{TIMES[s].replace(' - ', ' 至 ')}</span></th>
-          {grid(s).map((c) => <td class:list={{ off: !c }}>{c ? short(c) : '休診'}</td>)}
-        </tr>
-      ))}
+      {SESSIONS.map(([s, label]) => {
+        const [from, to] = TIMES[s].split(' - ');
+        return (
+          <tr>
+            <th scope="row">{label}<span>{from}</span><span>{to}</span></th>
+            {grid(s).map((c) => (
+              <td>{c ? <span class={`dot dot-${c.toLowerCase()}`} aria-hidden="true">{doc(c)?.name[0]}</span> : ''}<span class="sr">{c ? doc(c)?.name : '休診'}</span></td>
+            ))}
+          </tr>
+        );
+      })}
     </tbody>
   </table>
+  <ul class="legend">
+    {legend.map((d) => <li><i class={`dot-sm dot-${d.code.toLowerCase()}`} aria-hidden="true"></i>{d.name}｜{d.title}</li>)}
+  </ul>
 </div>
-<p class="sched-note">臨時停診與代診公告，以<a href="https://adigu2025.github.io/book/">線上預約頁</a>為準。</p>
+<p class="sched-note">空白是休診。臨時停診與代診公告，以<a href={CLINIC.booking}>線上預約頁</a>為準。</p>
+<p class="queue"><a class="btn-line" href={CLINIC.queue} target="_blank" rel="noopener">查看目前看診進度</a><span>開啟展望雲端候診中心的頁面</span></p>
 <style>
-  .sched-wrap { overflow-x: auto; }
-  .sched { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 16px; background: var(--surface); }
-  .sched th, .sched td { border: 1px solid var(--line); padding: 10px 6px; text-align: center; }
-  .sched thead th { background: var(--teal-50); color: var(--ink); }
-  .sched tbody th { text-align: left; padding-left: 12px; white-space: nowrap; color: var(--ink); }
-  .sched tbody th span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
-  .sched td { color: var(--text); white-space: nowrap; }
-  .sched td.off { color: var(--muted); }
+  .sched-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px 14px; max-width: 640px; }
+  .sched { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .sched th, .sched td { padding: 6px 0; text-align: center; }
+  .sched thead th { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .sched thead th:first-child, .sched tbody th { width: 68px; }
+  .sched tbody th { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .sched tbody th span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .sched tbody tr + tr > * { border-top: 1px solid var(--line); }
+  .dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 700;
+  }
+  .dot-b { background: #3E6A7C; }
+  .dot-a { background: #5C6B33; }
+  .legend { list-style: none; padding: 0; margin: 10px 4px 0; display: grid; gap: 4px; font-size: 15px; color: var(--text); }
+  .dot-sm { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
   .sched-note { font-size: 16px; }
+  .queue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .queue span { font-size: 15px; color: var(--muted); }
+  @media (max-width: 420px) {
+    .sched thead th:first-child, .sched tbody th { width: 58px; }
+    .dot { width: 30px; height: 30px; font-size: 15px; }
+  }
 </style>

@@ -20,6 +20,8 @@ export const CLINIC = {
   tel: '07-3739496',
   telLink: 'tel:+88673739496',
   booking: 'https://adigu2025.github.io/book/',
+  // 看診進度：目前連到展望雲端候診中心。官網直接顯示號碼要等展望授權（見主 repo 診所官網/官網四項功能評估-2026-12-16.pdf）
+  queue: 'https://wroom.vision.com.tw/MainPage/ClinicInfo.aspx?CliID=W7lTf0wrhMSX20uUn%2fWONg==#WInfos',
   map: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E5%AD%90%E6%BE%84%E5%AE%89%E8%A8%BA%E6%89%80',
 };
 
