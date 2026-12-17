@@ -4,11 +4,16 @@
 import Base from '../../layouts/Base.astro';
 import { SERVICES, SERVICE_SECTIONS, DOCTORS, CLINIC, url } from '../../site';
 import { breadcrumbLd } from 'site-theme/lib';
+import Endoscopy from '../../components/services/Endoscopy.astro';
+
+// 已寫好內文的服務頁。沒有列在這裡的，先顯示「撰寫中」與段落清單
+const BODIES: Record<string, any> = { endoscopy: Endoscopy };
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { id: s.id }, props: { s } }));
 }
 const { s } = Astro.props;
+const Body = BODIES[s.id];
 const home = new URL(url('/'), Astro.site).href;
 const here = new URL(url(`/services/${s.id}/`), Astro.site).href;
 const docs = DOCTORS.filter((d) => s.doctor === 'both' || d.id === s.doctor);
@@ -23,9 +28,11 @@ const jsonld = [
   <p class="lead">{s.summary}</p>
   <p class="by">負責醫師：{docs.map((d, i) => <>{i > 0 && '、'}<a href={url(`/doctors/#${d.id}`)}>{d.name}</a></>)}</p>
 
+  {Body ? <Body /> : <>
   <div class="note-box"><p>本頁說明由{docs.map((d) => d.name).join('、')}撰寫中，完成後會依下列順序說明。檢查前想先問清楚，歡迎來電或在門診詢問。</p></div>
   <h2 data-nonum>本頁會說明</h2>
   <ol class="toc-list">{SERVICE_SECTIONS.map((t) => <li>{t}</li>)}</ol>
+  </>}
 
   <p class="cta-line">想安排{s.name}，可以<a href={CLINIC.booking}>線上預約</a>或來電 <a href={CLINIC.telLink}>{CLINIC.tel}</a>。看診時段請見<a href={url('/hours/')}>門診時間與交通</a>，也可以回到<a href={url('/services/')}>醫療服務</a>看其他項目。</p>
 </Base>
