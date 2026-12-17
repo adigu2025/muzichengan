@@ -10,10 +10,13 @@ const others = SERVICES.filter((s) => !s.featured);
 import { sessionsOf } from '../schedule';
 ---
 <Base wide>
-  <section class="hero" style={`--wm: url(${url('/logo-mark.png')})`}>
-    <p class="eyebrow">{SITE.highlight.map((g) => <span>{g.join('・')}</span>)}</p>
-    <Title text={SITE.name} />
-    <p class="tagline">{SITE.tagline}</p>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">{SITE.highlight.map((g) => <span>{g.join('・')}</span>)}</p>
+      <Title text={SITE.name} />
+      <p class="tagline">{SITE.tagline}</p>
+    </div>
+    <img class="hero-art" src={url('/img/storefront-art.webp')} width="866" height="522" alt="木子澄安診所店面插畫：藍色招牌，招牌下方寫著超音波、心電圖、胃鏡大腸鏡、手術室，門牌 282 號" fetchpriority="high" />
   </section>
 
   <section>
@@ -44,14 +47,13 @@ import { sessionsOf } from '../schedule';
   </section>
 </Base>
 <style>
-  /* 主標題區同個人網站：不做浮起卡片，紙面上的標題加細線分隔。
-     背景淡色大標誌比照工作台封面（2026-12-17 YT）：只露出一部分，靠右、往右裁掉一截；頁首不再放小標誌 */
-  .hero { position: relative; isolation: isolate; overflow: hidden; margin: 0 0 8px; padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
-  .hero::before { content: ""; position: absolute; z-index: -1; right: -6%; top: -12%; height: 130%; aspect-ratio: 220 / 240; background: var(--primary); opacity: .07; -webkit-mask: var(--wm) center / contain no-repeat; mask: var(--wm) center / contain no-repeat; pointer-events: none; }
+  /* 主標題區：左邊文字、右邊店面插畫（2026-12-17 YT 提供的店面圖裁切，取代標誌浮水印）；手機插畫放在文字下面。
+     亮點兩組各一行，不論寬窄都分行，行首才不會出現「・」 */
+  .hero { display: grid; gap: 28px; align-items: center; margin: 0 0 8px; padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; } }
+  .hero-art { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
   .eyebrow { margin: 0 0 16px; font-size: 20px; font-weight: 500; letter-spacing: .04em; line-height: 1.7; color: var(--primary); }
-  .eyebrow span { white-space: nowrap; }
-  .eyebrow span + span::before { content: '・'; }
-  @media (max-width: 760px) { .eyebrow span { display: block; } .eyebrow span + span::before { content: none; } }
+  .eyebrow span { display: block; white-space: nowrap; }
   .hero :global(h1) { margin: 0; font-size: 68px; line-height: 1.25; letter-spacing: .06em; }
   .tagline { margin: 20px 0 0; font-size: 22px; line-height: 1.8; color: var(--text); max-width: 36em; }
   section { margin-bottom: 40px; }
@@ -63,8 +65,7 @@ import { sessionsOf } from '../schedule';
   .when { font-size: 16px; color: var(--link); }
   @media (min-width: 640px) { .docs { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) {
-    .hero { padding: 40px 0 36px; }
-    .hero::before { right: -22%; top: -4%; height: 108%; }
+    .hero { padding: 36px 0 32px; gap: 24px; }
     .eyebrow { font-size: 18px; }
     .hero :global(h1) { font-size: 46px; }
     .tagline { font-size: 19px; }
