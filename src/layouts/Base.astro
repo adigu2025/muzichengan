@@ -47,9 +47,8 @@ const nav: [string, string][] = [
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" />
   <slot name="head" slot="head" />
   <!-- 預約、電話、LINE 只放頁首（手機另有右下角固定按鈕），各頁內文不再重複放；地圖在門診與交通頁 -->
-  <Header slot="header" brand={SITE.brand} sub={SITE.sub} nav={nav} actions={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話'], [LINKS.line, '診所 LINE']]}>
-    <img slot="logo" class="logo" src={url('/logo-mark.png')} alt="" width="26" height="30" />
-  </Header>
+  <!-- 頁首不放小標誌，標誌改成首頁標題區背後的淡色大圖（2026-12-17 YT） -->
+  <Header slot="header" brand={SITE.brand} sub={SITE.sub} nav={nav} actions={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話'], [LINKS.line, '診所 LINE']]} />
   <slot />
   <Fab items={[[CLINIC.booking, '線上預約'], [CLINIC.telLink, '打電話']]} />
   <Fragment slot="footer">
@@ -59,6 +58,3 @@ const nav: [string, string][] = [
     <p class="disclaimer">本網站內容未經本診所書面同意，禁止網路業者轉錄。</p>
   </Fragment>
 </Shell>
-<style is:global>
-  .brand .logo { width: 26px; height: 30px; margin-right: 10px; vertical-align: -6px; }
-</style>
