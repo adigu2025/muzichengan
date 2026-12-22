@@ -1,0 +1,28 @@
+/* 服務頁內文共用樣式。只作用在 .svc 裡（src/pages/services/[id].astro 包住內文） */
+.svc .updated { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+.svc .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 8px; }
+.svc .jump a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; text-decoration: none; color: var(--link); white-space: nowrap; }
+.svc .jump a:hover { border-color: var(--link); }
+.svc h2[id] { scroll-margin-top: 96px; }
+.svc .pair { display: grid; gap: 16px; margin: 16px 0; }
+@media (min-width: 761px) { .svc .pair { grid-template-columns: 1fr 1fr; } }
+.svc .pair section { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.svc .pair h3 { margin: 0 0 8px; }
+.svc .pair p { margin: 8px 0 0; }
+.svc .steps { list-style: none; counter-reset: st; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.svc .steps li { counter-increment: st; position: relative; padding: 14px 18px 14px 64px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.svc .steps li::before { content: counter(st); position: absolute; left: 18px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 700; display: grid; place-items: center; }
+.svc .steps strong { display: block; margin-bottom: 2px; }
+@media (min-width: 761px) { .svc .steps { grid-template-columns: 1fr 1fr; } }
+.svc .warn { padding: 14px 18px; border-left: 4px solid var(--accent, #BC7F30); background: var(--surface); }
+.svc details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.svc summary { cursor: pointer; font-weight: 500; }
+.svc details p { margin: 8px 0 0; }
+.svc .pair ul { margin: 8px 0 0; }
+.svc .src { font-size: 15px; color: var(--muted); }
+.svc .tbl { overflow-x: auto; margin: 16px 0; }
+.svc .tbl table { width: 100%; border-collapse: collapse; }
+.svc .tbl th, .svc .tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.svc .tbl tbody th { font-weight: 700; white-space: nowrap; }
+.svc .warn > :first-child { margin-top: 0; }
+.svc .warn > :last-child { margin-bottom: 0; }

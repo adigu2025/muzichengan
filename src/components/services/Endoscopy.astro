@@ -131,25 +131,3 @@
   <summary>以前在別家醫院做過，要帶什麼？</summary>
   <p>帶以前的內視鏡報告與病理報告。我會對照上次的結果，決定這次要特別看哪裡。</p>
 </details>
-
-<style>
-  .updated { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 8px; }
-  .jump a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; text-decoration: none; color: var(--link); white-space: nowrap; }
-  .jump a:hover { border-color: var(--link); }
-  h2[id] { scroll-margin-top: 96px; }
-  .pair { display: grid; gap: 16px; margin: 16px 0; }
-  @media (min-width: 761px) { .pair { grid-template-columns: 1fr 1fr; } }
-  .pair section { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-  .pair h3 { margin: 0 0 8px; }
-  .pair p { margin: 8px 0 0; }
-  .steps { list-style: none; counter-reset: st; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
-  .steps li { counter-increment: st; position: relative; padding: 14px 18px 14px 64px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-  .steps li::before { content: counter(st); position: absolute; left: 18px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 700; display: grid; place-items: center; }
-  .steps strong { display: block; margin-bottom: 2px; }
-  @media (min-width: 761px) { .steps { grid-template-columns: 1fr 1fr; } }
-  .warn { padding: 14px 18px; border-left: 4px solid var(--accent, #BC7F30); background: var(--surface); }
-  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
-  summary { cursor: pointer; font-weight: 500; }
-  details p { margin: 8px 0 0; }
-</style>

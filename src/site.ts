@@ -39,7 +39,7 @@ export const LINKS = {
 // doctor：負責的醫師 id（對照 DOCTORS），both 是兩位都看
 export const SERVICES = [
   { id: 'endoscopy', name: '胃鏡與大腸鏡', icon: 'scope', doctor: 'lin', featured: true, summary: '可選清醒或鎮靜（舒眠）檢查，看食道、胃、十二指腸與大腸。' },
-  { id: 'ultrasound', name: '腹部與甲狀腺超音波', icon: 'wave', doctor: 'lin', featured: true, summary: '檢查肝臟、膽囊、胰臟、脾臟、腎臟與甲狀腺。' },
+  { id: 'ultrasound', name: '腹部與甲狀腺超音波', icon: 'wave', doctor: 'both', featured: true, summary: '檢查肝臟、膽囊、胰臟、脾臟、腎臟與甲狀腺。' },
   { id: 'gi-clinic', name: '肝膽腸胃門診', icon: 'clinic', doctor: 'lin', featured: true, summary: '胃痛、火燒心、脹氣、排便改變，以及肝功能異常與肝炎追蹤。' },
   { id: 'chronic', name: '三高門診追蹤', icon: 'heart', doctor: 'both', featured: true, summary: '高血壓、高血糖、高血脂的定期檢查與用藥調整。' },
   { id: 'obesity', name: '減重評估與治療', icon: 'scale', doctor: 'both', featured: true, summary: '減重前先做身體組成分析、腹部超音波與抽血，再安排飲食、藥物與追蹤。' },
@@ -100,6 +100,7 @@ export const DOCTORS = [
     conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
     procedures: [
       ['傷口照護與門診手術', 'wound'],
+      ['甲狀腺超音波', 'ultrasound'],
       ['三高門診追蹤', 'chronic'],
       ['減重評估與治療', 'obesity'],
     ],

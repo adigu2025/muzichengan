@@ -4,10 +4,14 @@
 import Base from '../../layouts/Base.astro';
 import { SERVICES, SERVICE_SECTIONS, DOCTORS, CLINIC, url } from '../../site';
 import { breadcrumbLd } from 'site-theme/lib';
+import '../../styles/services.css';
 import Endoscopy from '../../components/services/Endoscopy.astro';
+import Ultrasound from '../../components/services/Ultrasound.astro';
+import GiClinic from '../../components/services/GiClinic.astro';
+import Chronic from '../../components/services/Chronic.astro';
 
 // 已寫好內文的服務頁。沒有列在這裡的，先顯示「撰寫中」與段落清單
-const BODIES: Record<string, any> = { endoscopy: Endoscopy };
+const BODIES: Record<string, any> = { endoscopy: Endoscopy, ultrasound: Ultrasound, 'gi-clinic': GiClinic, chronic: Chronic };
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -28,7 +32,7 @@ const jsonld = [
   <p class="lead">{s.summary}</p>
   <p class="by">負責醫師：{docs.map((d, i) => <>{i > 0 && '、'}<a href={url(`/doctors/#${d.id}`)}>{d.name}</a></>)}</p>
 
-  {Body ? <Body /> : <>
+  {Body ? <div class="svc"><Body /></div> : <>
   <div class="note-box"><p>本頁說明由{docs.map((d) => d.name).join('、')}撰寫中，完成後會依下列順序說明。檢查前想先問清楚，歡迎來電或在門診詢問。</p></div>
   <h2 data-nonum>本頁會說明</h2>
   <ol class="toc-list">{SERVICE_SECTIONS.map((t) => <li>{t}</li>)}</ol>
