@@ -19,7 +19,11 @@ function pick(name: string): string {
 // 只解析「鍵: '字串'」，不執行 book 的程式碼
 const obj = (s: string) => Object.fromEntries([...s.matchAll(/(\w+):\s*'([^']*)'/g)].map((x) => [x[1], x[2]]));
 
-const doc = obj(pick('DOC')) as Record<Session, string>;
+// book 有寫下一版班表（DOC_NEXT）而且已到生效日（台灣時間），就用新班表；生效日凌晨由 deploy.yml 的排程重新建置
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const next = html.includes('const DOC_NEXT =') ? obj(pick('DOC_NEXT')) : null;
+if (next && !/^\d{4}-\d{2}-\d{2}$/.test(next.from ?? '')) throw new Error(`book 新班表的生效日格式不對：${next.from}`);
+const doc = (next && today >= next.from ? next : obj(pick('DOC'))) as Record<Session, string>;
 export const TIMES = obj(pick('SESSION_TIME')) as Record<Session, string>;
 for (const [s] of SESSIONS) {
   if (!/^[A-Z-]{7}$/.test(doc[s] ?? '')) throw new Error(`book 排班 ${s} 格式不對：${doc[s]}`);
