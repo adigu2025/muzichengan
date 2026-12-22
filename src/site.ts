@@ -100,7 +100,7 @@ export const DOCTORS = [
     conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
     procedures: [
       ['傷口照護與門診手術', 'wound'],
-      ['甲狀腺超音波', 'ultrasound'],
+      ['腹部與甲狀腺超音波', 'ultrasound'],
       ['三高門診追蹤', 'chronic'],
       ['減重評估與治療', 'obesity'],
     ],
