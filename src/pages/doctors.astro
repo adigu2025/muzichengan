@@ -10,7 +10,7 @@ const jsonld = [
   breadcrumbLd([['首頁', home], ['醫師團隊']]),
 ];
 ---
-<Base title="醫師團隊" description={`${CLINIC.name}的醫師：${DOCTORS.map((d) => `${d.name}（${d.dept}）`).join('、')}。門診時段、看診項目與學經歷。`} jsonld={jsonld} wide>
+<Base title="醫師團隊" description={`${CLINIC.name}的醫師：${DOCTORS.map((d) => `${d.name}，${d.dept}`).join('；')}。門診時段、看診項目與學經歷。`} jsonld={jsonld} wide>
   <p class="crumbs"><a href={url('/')}>首頁</a> ／ 醫師團隊</p>
   <h1>醫師團隊</h1>
   {DOCTORS.map((d) => (
