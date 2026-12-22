@@ -13,9 +13,12 @@ import Obesity from '../../components/services/Obesity.astro';
 import Wound from '../../components/services/Wound.astro';
 import Checkup from '../../components/services/Checkup.astro';
 import Travel from '../../components/services/Travel.astro';
+import TherapeuticEndoscopy from '../../components/services/TherapeuticEndoscopy.astro';
+import Capsule from '../../components/services/Capsule.astro';
+import Hemorrhoids from '../../components/services/Hemorrhoids.astro';
 
 // 已寫好內文的服務頁。沒有列在這裡的，先顯示「撰寫中」與段落清單
-const BODIES: Record<string, any> = { endoscopy: Endoscopy, ultrasound: Ultrasound, 'gi-clinic': GiClinic, chronic: Chronic, obesity: Obesity, wound: Wound, checkup: Checkup, travel: Travel };
+const BODIES: Record<string, any> = { endoscopy: Endoscopy, ultrasound: Ultrasound, 'gi-clinic': GiClinic, chronic: Chronic, obesity: Obesity, wound: Wound, checkup: Checkup, travel: Travel, 'therapeutic-endoscopy': TherapeuticEndoscopy, capsule: Capsule, hemorrhoids: Hemorrhoids };
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { id: s.id }, props: { s } }));
