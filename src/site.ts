@@ -45,6 +45,7 @@ export const SERVICES = [
   { id: 'capsule', name: '膠囊內視鏡', icon: 'capsule', doctor: 'lin', featured: false, summary: '吞下膠囊相機拍攝小腸，找胃鏡與大腸鏡看不到的地方。' },
   { id: 'hemorrhoids', name: '微創痔瘡治療', icon: 'drop', doctor: 'lin', featured: false, summary: '依痔瘡的分級與症狀，評估適合的治療方式。' },
   { id: 'checkup', name: '成人健檢', icon: 'check', doctor: 'lin', featured: false, summary: '國健署成人預防保健與自費健康檢查。' },
+  { id: 'travel', name: '旅遊醫學與高山症', icon: 'mountain', doctor: 'lee', featured: false, summary: '登山與出國前的高山症風險評估、用藥與慢性病準備。' },
 ] as const;
 
 export type ServiceId = (typeof SERVICES)[number]['id'];
@@ -95,6 +96,7 @@ export const DOCTORS = [
     conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
     procedures: [
       ['傷口照護與門診手術', 'wound'],
+      ['旅遊醫學與高山症', 'travel'],
       ['腹部與甲狀腺超音波', 'ultrasound'],
       ['三高門診追蹤', 'chronic'],
       ['減重評估與治療', 'obesity'],
