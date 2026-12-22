@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from 'site-theme/PostList.astro';
+import ArticleTopics from '../../components/ArticleTopics.astro';
+import { ARTICLES, toItem } from '../../articles';
+import { CLINIC, url } from '../../site';
+import { breadcrumbLd } from 'site-theme/lib';
+const home = new URL(url('/'), Astro.site).href;
+---
+<Base title="衛教專區" description={`${CLINIC.name}醫師撰寫的衛教文章，依胃與食道、大腸、肝膽、三高等主題整理。`} jsonld={[breadcrumbLd([['首頁', home], ['衛教專區']])]}>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ 衛教專區</p>
+  <h1>衛教專區</h1>
+  <p>本診所醫師撰寫的衛教文章。點標題會前往醫師的網誌閱讀全文。</p>
+  <ArticleTopics />
+  <h2>最新文章</h2>
+  <PostList items={ARTICLES.slice(0, 20).map(toItem)} />
+  <p>更早的文章請從上方主題尋找。文章內容不能取代看診，症狀與用藥請與醫師討論。</p>
+</Base>

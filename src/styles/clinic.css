@@ -26,3 +26,13 @@ a:hover { text-decoration-color: currentColor; }
 @media (max-width: 520px) {
   h2 { margin-top: 44px; }
 }
+/* 手機頁首主選單五項要一次看得到，不用左右滑（375px 與 360px） */
+@media (max-width: 420px) {
+  .site-head .main-nav { gap: 0; justify-content: space-between; }
+  .site-head .main-nav a { font-size: 15px; letter-spacing: 0; padding-left: 0; padding-right: 0; margin: 0; }
+}
+/* 360px 寬的手機：科別縮小一點，不被深淺色切換鈕蓋住 */
+@media (max-width: 374px) {
+  .site-head .brand { font-size: 18px; }
+  .site-head .brand span, .site-head .brand small { font-size: 13px; letter-spacing: 0; margin-left: 4px; }
+}
