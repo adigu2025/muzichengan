@@ -1,7 +1,7 @@
 // 全站設定：診所資訊、醫療服務、醫師。改這裡就好，頁面版型不用動。
 export { url, fmtDate } from 'site-theme/lib';
 
-export const NOINDEX = true; // 試運行期間不讓搜尋引擎收錄，上線時改 false
+export const NOINDEX = false; // 正式站開放搜尋引擎收錄
 
 export const SITE = {
   name: '木子澄安診所',

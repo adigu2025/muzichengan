@@ -2,10 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 試運行在 GitHub Pages 子路徑；上線改成 site: 'https://muzichengan.com'、拿掉 base，並把 src/site.ts 的 NOINDEX 改 false
+// 正式站在 muzichengan.com 根目錄；GitHub Pages 的自訂網域在 repo 設定頁設定
 export default defineConfig({
-  site: 'https://adigu2025.github.io',
-  base: '/muzichengan',
+  site: 'https://muzichengan.com',
   trailingSlash: 'always',
   integrations: [sitemap()],
 });
