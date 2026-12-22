@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from 'site-theme/PostList.astro';
+import PostList from '../../theme/PostList.astro';
 import ArticleTopics from '../../components/ArticleTopics.astro';
 import { USED_TOPICS, byTopic, toItem } from '../../articles';
 import { url } from '../../site';
-import { breadcrumbLd } from 'site-theme/lib';
+import { breadcrumbLd } from '../../theme/lib';
 export const getStaticPaths = () => USED_TOPICS.map((t) => ({ params: { topic: t.id }, props: { t } }));
 const { t } = Astro.props;
 const abs = (p: string) => new URL(url(p), Astro.site).href;

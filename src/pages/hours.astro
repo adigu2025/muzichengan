@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Schedule from '../components/Schedule.astro';
 import { CLINIC, LINKS, url } from '../site';
-import { breadcrumbLd } from 'site-theme/lib';
+import { breadcrumbLd } from '../theme/lib';
 const home = new URL(url('/'), Astro.site).href;
 ---
 <Base title="門診時間與交通" description={`${CLINIC.name}門診時刻表、地址、電話與交通方式。${CLINIC.address}，電話 ${CLINIC.tel}。`} jsonld={[breadcrumbLd([['首頁', home], ['門診時間與交通']])]} wide>

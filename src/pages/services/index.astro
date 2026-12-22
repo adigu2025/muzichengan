@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import { CLINIC, SERVICES, url } from '../../site';
-import { breadcrumbLd } from 'site-theme/lib';
+import { breadcrumbLd } from '../../theme/lib';
 const home = new URL(url('/'), Astro.site).href;
 ---
 <Base title="醫療服務" description={`${CLINIC.name}的醫療服務：${SERVICES.map((s) => s.name).join('、')}。`} jsonld={[breadcrumbLd([['首頁', home], ['醫療服務']])]} wide>

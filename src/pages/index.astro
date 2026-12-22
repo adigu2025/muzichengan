@@ -2,10 +2,10 @@
 // 首頁：第一屏是一句亮點、診所名稱、一句定位（同個人網站：預約在頁首已有，這裡不重複放按鈕）；
 // 接著六項看診項目（其他服務列一行連結）、門診時間、醫師團隊、最新三篇衛教文章。地址電話在頁尾，不在內文重複
 import Base from '../layouts/Base.astro';
-import Title from 'site-theme/Title.astro';
+import Title from '../theme/Title.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Schedule from '../components/Schedule.astro';
-import PostList from 'site-theme/PostList.astro';
+import PostList from '../theme/PostList.astro';
 import { SITE, DOCTORS, SERVICES, url } from '../site';
 const others = SERVICES.filter((s) => !s.featured);
 import { sessionsOf } from '../schedule';

@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from 'site-theme/PostList.astro';
+import PostList from '../../theme/PostList.astro';
 import ArticleTopics from '../../components/ArticleTopics.astro';
 import { ARTICLES, toItem } from '../../articles';
 import { CLINIC, url } from '../../site';
-import { breadcrumbLd } from 'site-theme/lib';
+import { breadcrumbLd } from '../../theme/lib';
 const home = new URL(url('/'), Astro.site).href;
 ---
 <Base title="衛教專區" description={`${CLINIC.name}醫師撰寫的衛教文章，依胃與食道、大腸、肝膽、三高等主題整理。`} jsonld={[breadcrumbLd([['首頁', home], ['衛教專區']])]}>

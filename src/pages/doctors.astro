@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { DOCTORS, CLINIC, url } from '../site';
 import { sessionsOf } from '../schedule';
-import { breadcrumbLd } from 'site-theme/lib';
+import { breadcrumbLd } from '../theme/lib';
 const home = new URL(url('/'), Astro.site).href;
 const jsonld = [
   ...DOCTORS.map((d) => ({ '@type': 'Physician', '@id': `${home}doctors/#${d.id}`, name: d.name.replace(' ', ''), medicalSpecialty: d.dept, worksFor: { '@id': `${home}#clinic` } })),

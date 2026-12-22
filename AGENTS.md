@@ -9,7 +9,8 @@
 - 木子澄安診所（高雄市仁武區）的官方網站，Astro 7 靜態網站，發布在 GitHub Pages。
 - 試運行站：<https://adigu2025.github.io/muzichengan/>，全站 noindex。
 - 預定正式網域：`muzichengan.com`。
-- 共用版型在另一個 repo：<https://github.com/adigu2025/site-theme>，和林彥廷醫師的個人網站共用。改版型會同時影響兩個網站。
+- 版型在本 repo 的 `src/theme/`，只供官網使用，改了不會影響其他網站。2026-12-22 從共用版型 `site-theme` 0.4.1 複製進來，之後兩邊各自維護。
+- 斷詞程式 `keep-words.js` 由線上工作台提供（網址在 `src/theme/Shell.astro`），不在本 repo。
 
 ## 指令
 
@@ -17,7 +18,6 @@ Node.js 版本要在 22.23.4 以上，建置時需要連網（會讀預約頁與
 
 ```
 npm ci
-npm update site-theme
 npm test
 npm run build
 npm run preview
@@ -38,7 +38,7 @@ npm run preview
 | 衛教文章的收錄規則與主題 | `src/articles-core.mjs`（`CHECKS`、`TOPICS`），測試在 `tests/articles.test.mjs` |
 | 導覽、頁首、頁尾、結構化資料 | `src/layouts/Base.astro` |
 | 本站樣式 | `src/styles/clinic.css`、`src/styles/services.css` |
-| 顏色變數與共用元件 | `site-theme` repo |
+| 顏色變數、外框、頁首、大標題、文章列表、手機固定按鈕 | `src/theme/` |
 | 自動建置與排程 | `.github/workflows/deploy.yml` |
 
 - 讀不到預約頁或網誌時，建置會失敗，線上保留前一版。這是刻意的設計，不要改成略過錯誤，否則會發布過期的門診表。
@@ -48,7 +48,7 @@ npm run preview
 
 - 一律使用正體中文台灣用法。不可出現簡體字與中國用語，包含程式註解、commit 訊息、檔名。例：影片、軟體、資訊、品質、網路、資料庫、預設、螢幕、最佳化。
 - 標點用全形。不用破折號。刪節號用「……」。中文與英數之間留一個半形空格。數值範圍用「至」。
-- 詞語不跨行。大標題用 `site-theme` 的 `Title` 元件，其他由 keep-words 處理，改完要看畫面確認。
+- 詞語不跨行。大標題用 `src/theme/Title.astro`，其他由 keep-words 處理，改完要看畫面確認。
 - 「瘜肉」的「瘜」逐字檢查。
 - 服務頁與衛教內容用醫師第一人稱，段落 1 至 3 句，專業但不生硬。小標寫成病人會問的問題。
 - 不寫鋪陳開場、收尾空話、三詞排比，也不寫「全方位」「至關重要」這類空洞形容詞。
@@ -91,7 +91,7 @@ npm run preview
 
 ## 版面
 
-- 顏色只用 `site-theme` 的 CSS 變數，不寫死色碼，深色模式才會跟著換。品牌色：Teal `#3E6A7C`、Gold `#BC7F30`、Navy `#152831`。
+- 顏色只用 `src/theme/theme.css` 的 CSS 變數，不寫死色碼，深色模式才會跟著換。品牌色：Teal `#3E6A7C`、Gold `#BC7F30`、Navy `#152831`。
 - 金色只當線條，不當小字顏色。`--cta` 只給預約按鈕用。
 - 內文 18px（手機 17px），新寫的字不小於 14px（門診表與手機版科別現有兩處 13px，不再往下縮）。按鈕點擊高度至少 44px。
 - 預約、電話、LINE 按鈕只放頁首，手機另有右下固定鈕，內文不重複放一排按鈕。

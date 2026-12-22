@@ -1,9 +1,9 @@
 ---
-// 診所官網外框：版型來自 site-theme，這裡只放本站的頁首、頁尾與診所、醫師結構化資料
-import Shell from 'site-theme/Shell.astro';
-import Header from 'site-theme/Header.astro';
-import Fab from 'site-theme/Fab.astro';
-import '../styles/clinic.css';  // 借用個人網站的閱讀版排版，蓋在 site-theme 之後
+// 診所官網外框：版型在 src/theme，這裡只放本站的頁首、頁尾與診所、醫師結構化資料
+import Shell from '../theme/Shell.astro';
+import Header from '../theme/Header.astro';
+import Fab from '../theme/Fab.astro';
+import '../styles/clinic.css';  // 借用個人網站的閱讀版排版，蓋在 src/theme/theme.css 之後
 import { SITE, CLINIC, DOCTORS, LINKS, NOINDEX, url } from '../site';
 import { TIMES } from '../schedule';
 
