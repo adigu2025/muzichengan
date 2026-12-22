@@ -41,7 +41,7 @@ export const SERVICES = [
   { id: 'chronic', name: '三高門診追蹤', icon: 'heart', doctor: 'both', featured: true, summary: '高血壓、高血糖、高血脂的定期檢查與用藥調整。' },
   { id: 'obesity', name: '減重評估與治療', icon: 'scale', doctor: 'both', featured: true, summary: '減重前先做身體組成分析、腹部超音波與抽血，再安排飲食、藥物與追蹤。' },
   { id: 'wound', name: '傷口照護與門診手術', icon: 'bandage', doctor: 'lee', featured: true, summary: '急慢性傷口換藥與照護，以及縫合等門診小手術。' },
-  { id: 'therapeutic-endoscopy', name: '治療性內視鏡', icon: 'tool', doctor: 'lin', featured: false, summary: '內視鏡止血、異物移除與複雜瘜肉切除。' },
+  { id: 'therapeutic-endoscopy', name: '治療性內視鏡', icon: 'tool', doctor: 'lin', featured: false, summary: '內視鏡止血、異物移除與瘜肉切除。' },
   { id: 'capsule', name: '膠囊內視鏡', icon: 'capsule', doctor: 'lin', featured: false, summary: '吞下膠囊相機拍攝小腸，找胃鏡與大腸鏡看不到的地方。' },
   { id: 'hemorrhoids', name: '微創痔瘡治療', icon: 'drop', doctor: 'lin', featured: false, summary: '依痔瘡的分級與症狀，評估適合的治療方式。' },
   { id: 'checkup', name: '成人健檢', icon: 'check', doctor: 'lin', featured: false, summary: '國健署成人預防保健與自費健康檢查。' },
@@ -74,7 +74,7 @@ export const DOCTORS = [
     ],
     education: [
       '長庚大學醫學院 西醫中醫雙學士',
-      '林口長庚醫院 肝膽胃腸科主治醫師',
+      '曾任林口長庚醫院 肝膽胃腸科主治醫師',
     ],
     boards: [
       '台灣內科醫學會 專科醫師',
@@ -93,7 +93,7 @@ export const DOCTORS = [
     title: '急診醫學專科醫師',
     intro: '',
     note: '週二早診與午診，以及週三、週四午診，是李醫師的門診手術與約診時段，請先來電預約。',
-    conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
+    conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '減重', 'POCUS 重點式超音波'],
     procedures: [
       ['傷口照護與門診手術', 'wound'],
       ['旅遊醫學與高山症', 'travel'],
@@ -103,7 +103,7 @@ export const DOCTORS = [
     ],
     education: [
       '長庚大學醫學院 西醫中醫雙學士',
-      '義大醫院 急重症醫學部總醫師',
+      '曾任義大醫院 急重症醫學部總醫師',
     ],
     boards: [
       '台灣急診醫學會 急診專科醫師',
