@@ -16,7 +16,7 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
           <tr>
             <th scope="row">{label}<span>{from}</span><span>{to}</span></th>
             {grid(s).map((c) => (
-              <td>{c ? <span class={`dot dot-${c.toLowerCase()}`} aria-hidden="true">{doc(c)?.name[0]}</span> : ''}<span class="sr">{c ? doc(c)?.name : '休診'}</span></td>
+              <td>{c ? <span class={`dot dot-${c.toLowerCase()}`} aria-hidden="true">{doc(c)?.name[0]}</span> : <span class="rest" aria-hidden="true">休</span>}<span class="sr">{c ? doc(c)?.name : '休診'}</span></td>
             ))}
           </tr>
         );
@@ -27,7 +27,7 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
     {legend.map((d) => <li><i class={`dot-sm dot-${d.code.toLowerCase()}`} aria-hidden="true"></i>{d.name}｜{d.title}</li>)}
   </ul>
 </div>
-<p class="sched-note">空白是休診。臨時停診與代診公告，以<a href={CLINIC.booking}>線上預約頁</a>為準。</p>
+<p class="sched-note">臨時停診與代診公告，以<a href={CLINIC.booking}>線上預約頁</a>為準。</p>
 <p class="queue"><a class="btn-line" href={CLINIC.queue} target="_blank" rel="noopener">查看目前看診進度</a><span>開啟展望雲端候診中心的頁面</span></p>
 <style>
   .sched-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px 14px; max-width: 640px; }
@@ -42,6 +42,7 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
     display: inline-flex; align-items: center; justify-content: center;
     width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 700;
   }
+  .rest { font-size: 15px; color: var(--muted); }
   .dot-b { background: #5C6B33; }
   .dot-a { background: #3E6A7C; }
   .legend { list-style: none; padding: 0; margin: 10px 4px 0; display: grid; gap: 4px; font-size: 15px; color: var(--text); }
