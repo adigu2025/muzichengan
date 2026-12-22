@@ -1,0 +1,16 @@
+---
+// 衛教專區的主題列；current 是目前所在的主題
+import { USED_TOPICS } from '../articles';
+import { url } from '../site';
+const { current = '' } = Astro.props as { current?: string };
+const links = [['', '最新文章'], ...USED_TOPICS.map((t) => [t.id, t.name])];
+---
+<nav class="topics" aria-label="衛教主題">
+  {links.map(([id, name]) => <a href={url(id ? `/articles/${id}/` : '/articles/')} aria-current={id === current ? 'page' : undefined}>{name}</a>)}
+</nav>
+<style>
+  .topics { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+  .topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; font-size: 16px; white-space: nowrap; text-decoration: none; color: var(--text); background: var(--surface); }
+  .topics a:hover { border-color: var(--link); }
+  .topics a[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+</style>

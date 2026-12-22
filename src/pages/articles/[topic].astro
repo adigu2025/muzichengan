@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from 'site-theme/PostList.astro';
+import ArticleTopics from '../../components/ArticleTopics.astro';
+import { USED_TOPICS, byTopic, toItem } from '../../articles';
+import { url } from '../../site';
+import { breadcrumbLd } from 'site-theme/lib';
+export const getStaticPaths = () => USED_TOPICS.map((t) => ({ params: { topic: t.id }, props: { t } }));
+const { t } = Astro.props;
+const abs = (p: string) => new URL(url(p), Astro.site).href;
+const items = byTopic(t.id).map(toItem);
+---
+<Base title={`${t.name}衛教文章`} description={t.summary} jsonld={[breadcrumbLd([['首頁', abs('/')], ['衛教專區', abs('/articles/')], [t.name]])]}>
+  <p class="crumbs"><a href={url('/')}>首頁</a> ／ <a href={url('/articles/')}>衛教專區</a> ／ {t.name}</p>
+  <h1>{t.name}</h1>
+  <p>{t.summary}共 {items.length} 篇，點標題會前往醫師的網誌閱讀全文。</p>
+  <ArticleTopics current={t.id} />
+  <PostList items={items} />
+  <p>文章內容不能取代看診，症狀與用藥請與醫師討論。</p>
+</Base>
