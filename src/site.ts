@@ -1,9 +1,6 @@
 // 全站設定：診所資訊、醫療服務、醫師。改這裡就好，頁面版型不用動。
 export { url, fmtDate } from 'site-theme/lib';
 
-// 生效日前後要換的文字用這個判斷（台灣時間）；1/1 凌晨 deploy.yml 會重新建置
-const since = (d: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()) >= d;
-
 export const NOINDEX = true; // 試運行期間不讓搜尋引擎收錄，上線時改 false
 
 export const SITE = {
@@ -94,9 +91,7 @@ export const DOCTORS = [
     dept: '急診外傷科',
     title: '急診醫學專科醫師',
     intro: '',
-    note: since('2027-01-01')
-      ? '週二早診與午診，以及週三、週四午診，是李醫師的門診手術與約診時段，請先來電預約。'
-      : '週四早診，以及週二、週四午診，是李醫師的門診手術與約診時段，請先來電預約。',
+    note: '週二早診與午診，以及週三、週四午診，是李醫師的門診手術與約診時段，請先來電預約。',
     conditions: ['旅遊醫學', '輕症急診', '急慢性傷口照護', '門診手術與縫合', '急慢性疼痛', '三高慢性病整合醫學', '科學減重', 'POCUS 重點式超音波'],
     procedures: [
       ['傷口照護與門診手術', 'wound'],

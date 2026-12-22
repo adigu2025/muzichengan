@@ -23,7 +23,9 @@ const obj = (s: string) => Object.fromEntries([...s.matchAll(/(\w+):\s*'([^']*)'
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const next = html.includes('const DOC_NEXT =') ? obj(pick('DOC_NEXT')) : null;
 if (next && !/^\d{4}-\d{2}-\d{2}$/.test(next.from ?? '')) throw new Error(`book 新班表的生效日格式不對：${next.from}`);
-const doc = (next && today >= next.from ? next : obj(pick('DOC'))) as Record<Session, string>;
+// YT 2026-12-22 決定 2027-01-01 這一版在官網提前換上；之後的新班表仍照生效日切換
+const EARLY = '2027-01-01';
+const doc = (next && (next.from === EARLY || today >= next.from) ? next : obj(pick('DOC'))) as Record<Session, string>;
 export const TIMES = obj(pick('SESSION_TIME')) as Record<Session, string>;
 for (const [s] of SESSIONS) {
   if (!/^[A-Z-]{7}$/.test(doc[s] ?? '')) throw new Error(`book 排班 ${s} 格式不對：${doc[s]}`);
