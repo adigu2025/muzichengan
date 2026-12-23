@@ -1,6 +1,6 @@
 ---
 // 門診時刻表：資料來自 book 預約頁（src/schedule.ts），畫法跟 book 一樣用醫師代表色圓點（林醫師綠色系、李醫師藍色系，加深到白字對比 4.5 以上）
-import { SESSIONS, WEEK, TIMES, grid } from '../schedule';
+import { SESSIONS, WEEK, TIMES, grid, selfPay } from '../schedule';
 import { CLINIC, DOCTORS } from '../site';
 const doc = (code: string) => DOCTORS.find((d) => d.code === code);
 const codes = [...new Set(SESSIONS.flatMap(([s]) => grid(s)).filter(Boolean))] as string[];
@@ -15,7 +15,7 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
         return (
           <tr>
             <th scope="row">{label}<span>{from}</span><span>{to}</span></th>
-            {grid(s).map((c) => (
+            {grid(s).map((c, i) => selfPay(s, i) ? <td><span class="self">自費<br />約診</span></td> : (
               <td>{c ? <span class={`dot dot-${c.toLowerCase()}`} aria-hidden="true">{doc(c)?.name[0]}</span> : <span class="rest" aria-hidden="true">休</span>}<span class="sr">{c ? doc(c)?.name : '休診'}</span></td>
             ))}
           </tr>
@@ -43,6 +43,7 @@ const legend = DOCTORS.filter((d) => codes.includes(d.code));
     width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 700;
   }
   .rest { font-size: 15px; color: var(--muted); }
+  .self { display: inline-block; padding: 2px 1px; border: 1px solid var(--gold); border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--ink); }
   .dot-b { background: #5C6B33; }
   .dot-a { background: #3E6A7C; }
   .legend { list-style: none; padding: 0; margin: 10px 4px 0; display: grid; gap: 4px; font-size: 15px; color: var(--text); }

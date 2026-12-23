@@ -34,7 +34,7 @@ npm run preview
 | 診所地址電話、服務項目、醫師學經歷、noindex 開關 | `src/site.ts` |
 | 各服務頁內文 | `src/components/services/*.astro` |
 | 新增服務頁 | 照 `Endoscopy.astro` 的結構寫，在 `src/site.ts` 的 `SERVICES` 與 `src/pages/services/[id].astro` 的 `BODIES` 登記 |
-| 門診表 | 不在這裡改。`src/schedule.ts` 建置時讀預約頁 <https://adigu2025.github.io/book/> |
+| 門診表 | 不在這裡改。`src/schedule.ts` 建置時讀預約頁 <https://adigu2025.github.io/book/>。例外：週日早診的「自費約診」只在官網標示，寫在 `src/schedule.ts` 的 `selfPay` |
 | 衛教文章的收錄規則與主題 | `src/articles-core.mjs`（`CHECKS`、`TOPICS`），測試在 `tests/articles.test.mjs` |
 | 導覽、頁首、頁尾、結構化資料 | `src/layouts/Base.astro` |
 | 本站樣式 | `src/styles/clinic.css`、`src/styles/services.css` |

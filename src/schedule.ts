@@ -35,6 +35,9 @@ for (const [s] of SESSIONS) {
 // 週一到週日，每格是醫師代碼（A／B）或 null。book 的字串從週日開始
 export const grid = (s: Session) => [1, 2, 3, 4, 5, 6, 0].map((d) => (doc[s][d] === '-' ? null : doc[s][d]));
 
+// 週日早診標「自費約診」（2026-12-23 定案）。只在官網標示，預約頁沒有這一項；book 若在這格排了醫師，就照 book 顯示
+export const selfPay = (s: Session, i: number) => s === 'AM' && i === 6 && grid(s)[i] === null;
+
 // 某位醫師的門診時段，例如「週一早診」
 export const sessionsOf = (code: string) =>
   WEEK.flatMap((w, i) => SESSIONS.filter(([s]) => grid(s)[i] === code).map(([, label]) => `週${w}${label}`));
